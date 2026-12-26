@@ -18,7 +18,8 @@
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body { margin: 0; font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif; background: var(--ground); color: var(--ink); overflow-x: hidden; }
   button, input { font-family: inherit; }
-  button { cursor: pointer; }
+  button { cursor: pointer; transition: scale 150ms cubic-bezier(.23, 1, .32, 1); }
+  button:not(.menu-card):active:not(:disabled) { scale: .96; }
   .hide { display: none !important; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .num { font-variant-numeric: tabular-nums; }
@@ -349,6 +350,7 @@
   .btn-wa svg, .btn-outline svg { flex-shrink: 0; }
 
   @media (prefers-reduced-motion: reduce) {
+    button { transition: none; }
     .menu-card.tapped, .menu-card.shake, .ripple, .plus-one, #cartTotal.bump { animation: none; }
     .ripple, .plus-one { display: none; }
   }
