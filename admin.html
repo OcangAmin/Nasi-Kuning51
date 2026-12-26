@@ -17,7 +17,9 @@
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body { margin: 0; font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif; background: var(--ground); color: var(--ink); }
   button, input { font-family: inherit; }
-  button { cursor: pointer; }
+  button { cursor: pointer; transition: scale 150ms cubic-bezier(.23, 1, .32, 1); }
+  :is(button, .header-link):active:not(:disabled) { scale: .96; }
+  @media (prefers-reduced-motion: reduce) { button { transition: none; } }
   .hide { display: none !important; }
   .num { font-variant-numeric: tabular-nums; }
   .app { max-width: 420px; margin: 0 auto; min-height: 100vh; }
@@ -433,6 +435,8 @@
 
   try { token = localStorage.getItem(TOKEN_KEY) || ""; } catch(e) { token = ""; }
   if(token) loadMenu(); else showConnect("");
+  // Agar efek :active jalan di Safari iPhone
+  document.addEventListener("touchstart", () => {}, { passive: true });
 </script>
 </body>
 </html>
